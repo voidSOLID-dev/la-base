@@ -1,0 +1,31 @@
+name: Compilar y probar
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    name: Ubuntu (Qt 6, C++23)
+    runs-on: ubuntu-2404
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar dependencias
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake ninja-build \
+            qt6-base-dev qt6-declarative-dev libqt6sql6-sqlite
+
+      - name: Configurar
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+
+      - name: Compilar
+        run: cmake --build build
+
+      - name: Ejecutar tests y smoke-test
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: ctest --test-dir build --output-on-failure
