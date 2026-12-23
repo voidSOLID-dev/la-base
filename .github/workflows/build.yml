@@ -7,7 +7,7 @@ on:
 jobs:
   build:
     name: Ubuntu (Qt 6, C++23)
-    runs-on: ubuntu-2404
+    runs-on: ubuntu-24.04
     steps:
       - name: Descargar el código
         uses: actions/checkout@v4
