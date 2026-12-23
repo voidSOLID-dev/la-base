@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=La Base
+GenericName=Gestión de inventario
+Comment=Clientes, productos y pedidos para tu negocio
+Exec=la-base
+Icon=la-base
+Terminal=false
+Categories=Office;Finance;
+Keywords=inventario;clientes;productos;pedidos;ventas;
+StartupWMClass=org.labase.LaBase

@@ -1,0 +1,22 @@
+# Compilación
+/build/
+build-*/
+CMakeUserPresets.json
+
+# Qt Creator / editores
+*.user
+*.user.*
+.qtc_clangd/
+.cache/
+.vscode/
+.idea/
+
+# Datos locales de la aplicación
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Sistema
+.DS_Store
+*~
